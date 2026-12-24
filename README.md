@@ -262,6 +262,7 @@ Your install carries your organization's name, and your organization is responsi
 
 ## Learn more
 
+- [Serravee setup & ops guide](docs/serravee-setup-and-ops.md): how Serravee runs its own SignuDoc install, where it is hosted, and how agreements are sent.
 - [Self-hosting guide](docs/self-hosting.md): deploying, first-run setup, what it costs, your own domain, updates, sign-in security and single sign-on, the EU, the seal, cleanup, rate limits, bot protection and every optional setting.
 - [API guide](docs/api.md): API keys, the `/api/v1` endpoints, webhooks and embedded signing.
 - [Backup and restore](docs/backup-and-restore.md): daily backups to a second Blob store, and restoring one.
