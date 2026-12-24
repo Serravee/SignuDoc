@@ -48,6 +48,10 @@ All secrets are stored as `sensitive` in Vercel (never committed to git):
 - `SUPPORT_EMAIL` = `help@serravee.com`
 - `BETTER_AUTH_SECRET` — 64-char random hex (keep stable: also encrypts the PDF seal key in Postgres). Regenerated on Dec 24, 2026 during the move to personal Vercel, while no seal key or envelope existed yet; do not rotate it from now on.
 - `CRON_SECRET` — 64-char random hex protecting `/api/internal/*` cron routes
+- `APP_URL` = `https://signudoc-phatsteam.vercel.app` (Production only) — the public production URL
+- `BETTER_AUTH_URL` = `https://signudoc-phatsteam.vercel.app` (Production only) — Better Auth base URL, same as `APP_URL`
+
+**Why `APP_URL` / `BETTER_AUTH_URL` are required here (fixed Dec 24, 2026):** With neither set, SignuDoc on Vercel production derives its URL from Vercel's `VERCEL_PROJECT_PRODUCTION_URL`, which is the project's own domain `signudoc-peach-one.vercel.app`, not the `signudoc-phatsteam.vercel.app` alias. Better Auth therefore rejected requests from `https://signudoc-phatsteam.vercel.app`: sign-in failed with `Invalid origin` and password reset failed with `Invalid redirectURL` (the "We couldn't send the reset link" error). Setting both variables to the public production URL makes that origin trusted; the `signudoc-peach-one` and `signudoc-git-main-phatsteam` URLs stay trusted through Vercel's system variables. They are set on Production only so preview deployments keep using their own preview URLs. If the production URL ever changes (for example to `sign.serravee.com`), update both variables and redeploy.
 
 ---
 
